@@ -10,6 +10,7 @@
   - 예: Router, RouteDecision, Config, EpollManager
 - 상수/매크로: UPPER_SNAKE_CASE
   - 예: BUFFER_SIZE, DEFAULT_INDEX
+  - 추가적으로 문자열 상수 같은 경우는 `inline const char* FUCNTION()` 와 같이 인라인 함수로 선언
 - 클래스 멤버 변수: `_` 접두 사용
   - 예: `_listen`, `_autoIndex`, `_client_max_body_size`
   - 예외: nginx 지시어를 직접 매핑하는 멤버는 snake_case 허용 (예: `_client_max_body_size`, `_server_name`)
