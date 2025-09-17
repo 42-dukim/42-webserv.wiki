@@ -13,8 +13,12 @@
 - 클래스 멤버 변수: `_` 접두 사용
   - 예: `_listen`, `_autoIndex`, `_client_max_body_size`
   - 예외: nginx 지시어를 직접 매핑하는 멤버는 snake_case 허용 (예: `_client_max_body_size`, `_server_name`)
-- 헤더 가드: `MODULE_SUBPATH_FILE_HPP`
-  - 예:`http/model/Packet.hpp` → `HTTP_MODEL_PACKET_HPP`
+- 헤더 가드: 최상위 모듈 + (필요한 서브디렉터리 1단계) + 파일명 + `_HPP`
+  - <U>서브디렉터리</U>를 꼭 넣을지 여부는 파일명이 충분히 의미를 주느냐에 따라 결정
+  - 예 1: `http/model/Packet.hpp` → `HTTP_MODEL_PACKET_HPP`
+  - 예 2: `src/http/parser/state/BodyState.hpp` -> `HTTP_PARSER_BODYSTATE.HPP`
+  - 예 3: `src/server/epoll/manager/EpollManager.hpp` -> `SERVER_EPOLL_MANAGER_HPP`
+    - (`EPOLL`과 같이 파일 단어와 서브디렉터리 단어가 반복되면 생략 가능)
 
 ## 네임스페이스 규칙
 - 모듈 최상위 네임스페이스만 사용: `router`, `server`, `config`, `http`
