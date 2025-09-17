@@ -14,7 +14,7 @@
   - 예: `_listen`, `_autoIndex`, `_client_max_body_size`
   - 예외: nginx 지시어를 직접 매핑하는 멤버는 snake_case 허용 (예: `_client_max_body_size`, `_server_name`)
 - 헤더 가드: `MODULE_SUBPATH_FILE_HPP`
-  - 예: `ROUTER_FS_UTILS_HPP`, `ROUTER_URI_UTILS_HPP`
+  - 예:`http/model/Packet.hpp` → `HTTP_MODEL_PACKET_HPP`
 
 ## 네임스페이스 규칙
 - 모듈 최상위 네임스페이스만 사용: `router`, `server`, `config`, `http`
@@ -23,6 +23,7 @@
   - 예: `using router::Router;` 또는 `namespace r = router;`
   - 함수 스코프 내부에서만 사용하는 것을 권장
 - 내부 헬퍼/상수는 .cpp 파일의 unnamed namespace로 캡슐화
+– namespace 내부에서는 `HttpPacket`→`Packet`처럼 모듈명을 재반복 X
 
 ## 클래스/함수 선언과 시그니처
 - 클래스 선언부(.hpp)에서는 멤버 함수의 파라미터 이름을 생략
